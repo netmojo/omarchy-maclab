@@ -1452,6 +1452,24 @@
       }
     },
     {
+      "id": "network.awdl",
+      "kind": "automatic",
+      "status": "skip",
+      "evidence": [
+        "no Broadcom Wi-Fi hardware detected (AWDL via brcmfmac does not apply)"
+      ],
+      "classification": {
+        "outcome": "not-tested",
+        "feature": "awdl",
+        "layer": "omarchy",
+        "expected": {
+          "asahi": "linux-asahi",
+          "aurora": "supported",
+          "omarchy": "supported"
+        }
+      }
+    },
+    {
       "id": "network.bluetooth",
       "kind": "automatic",
       "status": "pass",
@@ -2339,6 +2357,6 @@
   ],
   "signature": {
     "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHWZLEbyxAyRBj1yRyeHbRhQvVhcrUqpMaNH7ivMU1DW",
-    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgdZksRvLEDJEGPXJHJ4dtGFC9WF\nytSqkxo0fuK8xTUNYAAAAVb21hcmNoeS1tLXRlc3QtcmVwb3J0AAAAAAAAAAZzaGE1MTIA\nAABTAAAAC3NzaC1lZDI1NTE5AAAAQDOY9Me2Q/fZYQ9AfvwgwRy5PoyDQ9rlY0mkUpHJP1\nFblcebJhst8LAgnXNolGf+ChEcp57hcKcK2EHrIWDkGAA=\n-----END SSH SIGNATURE-----"
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgdZksRvLEDJEGPXJHJ4dtGFC9WF\nytSqkxo0fuK8xTUNYAAAAVb21hcmNoeS1tLXRlc3QtcmVwb3J0AAAAAAAAAAZzaGE1MTIA\nAABTAAAAC3NzaC1lZDI1NTE5AAAAQFRxQt+2DMVPiT1XGp9kKhxd6J4vHrS4vshihFOUC8\nUuSEAeK2gwuN+o4Wd+/RhFYG4xoNi5PlNLV8bdqBWaSQU=\n-----END SSH SIGNATURE-----"
   }
 }

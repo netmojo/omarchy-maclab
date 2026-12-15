@@ -1456,6 +1456,24 @@
       }
     },
     {
+      "id": "network.awdl",
+      "kind": "automatic",
+      "status": "skip",
+      "evidence": [
+        "no Broadcom Wi-Fi hardware detected (AWDL via brcmfmac does not apply)"
+      ],
+      "classification": {
+        "outcome": "not-tested",
+        "feature": "awdl",
+        "layer": "omarchy",
+        "expected": {
+          "asahi": "linux-asahi",
+          "aurora": "supported",
+          "omarchy": "supported"
+        }
+      }
+    },
+    {
       "id": "network.bluetooth",
       "kind": "automatic",
       "status": "pass",
