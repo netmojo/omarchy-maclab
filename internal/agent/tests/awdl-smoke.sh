@@ -26,13 +26,34 @@ mkdir -p "$out"
 
 fail=0
 window_started=0
+# Privacy: strip MAC, IPv6, and IPv4 addresses before emitting logs or artifacts.
+redact() {
+    python3 -c '
+import re, sys
+s = sys.stdin.read()
+s = re.sub(r"(?i)\b(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\b", "<mac>", s)
+s = re.sub(r"(?i)\b(?:(?:[0-9a-f]{1,4}:){3,}[0-9a-f]{0,4}|[0-9a-f]{0,4}::[0-9a-f:]+)(?:/[0-9]{1,3})?", "<ip>", s)
+s = re.sub(r"\b(?:\d{1,3}\.){3}\d{1,3}(?:/\d{1,2})?\b", "<ip>", s)
+sys.stdout.write(s)
+'
+}
+run_redacted() {
+    local out_buf rc
+    out_buf=$("$@" 2>&1)
+    rc=$?
+    if [[ -n $out_buf ]]; then
+        printf '%s\n' "$out_buf" | redact
+    fi
+    return "$rc"
+}
 cleanup() {
     if [[ $window_started -eq 1 && -x $lib/omdrop-discoverable ]]; then
         "$lib/omdrop-discoverable" stop >/dev/null 2>&1 || true
     fi
     if command -v journalctl >/dev/null 2>&1; then
-        journalctl -k -b 0 --no-pager 2>/dev/null \
-            | grep -iE 'brcmfmac|awdl|4378|4387|4388' > "$out/awdl-dmesg.txt" || true
+        journalctl -k -b 0 -o cat --no-pager 2>/dev/null \
+            | grep -iE 'brcmfmac|awdl|4378|4387|4388' \
+            | redact > "$out/awdl-dmesg.txt" || true
     fi
 }
 trap cleanup EXIT
@@ -140,14 +161,14 @@ if [[ ! -x $lib/awdl-up ]]; then
     echo "FAIL: missing required executable $lib/awdl-up (install brcmfmac-awdl-dkms)"
     exit 1
 fi
-if "$lib/awdl-up"; then
+if run_redacted "$lib/awdl-up"; then
     echo "PASS: awdl-up"
 else
     echo "FAIL: awdl-up exited $?"
     fail=1
 fi
 
-if "$lib/awdl-up" --status; then
+if run_redacted "$lib/awdl-up" --status; then
     echo "PASS: awdl-up --status"
 else
     echo "FAIL: awdl-up --status exited $?"
@@ -166,10 +187,14 @@ else
     fail=1
 fi
 
-"$ip_bin" -d link show awdl0 > "$out/awdl0-link.txt" 2>&1 || fail=1
-cat "$out/awdl0-link.txt"
+if run_redacted "$ip_bin" -d link show awdl0 > "$out/awdl0-link.txt"; then
+    cat "$out/awdl0-link.txt"
+else
+    cat "$out/awdl0-link.txt"
+    fail=1
+fi
 
-if "$lib/awdl-up" --rebuild-stale; then
+if run_redacted "$lib/awdl-up" --rebuild-stale; then
     echo "PASS: awdl-up --rebuild-stale"
 else
     echo "FAIL: awdl-up --rebuild-stale exited $?"
@@ -194,7 +219,7 @@ PY
 
 dump_discoverable_log() {
     if [[ -r $discoverable_log ]]; then
-        tail -n 100 "$discoverable_log" > "$out/discoverable.log" 2>/dev/null || true
+        tail -n 100 "$discoverable_log" 2>/dev/null | redact > "$out/discoverable.log" || true
     fi
 }
 
@@ -208,7 +233,7 @@ if [[ $test_window == 1 ]]; then
         echo "FAIL: pre-existing live AWDL window detected; refusing to interfere"
         exit 1
     fi
-    "$lib/omdrop-discoverable" start 20
+    run_redacted "$lib/omdrop-discoverable" start 20
     start_rc=$?
     if [[ $start_rc -eq 0 ]]; then
         window_started=1
@@ -218,7 +243,7 @@ if [[ $test_window == 1 ]]; then
             window_ok=0
             fail=1
         fi
-        if "$lib/omdrop-discoverable" stop; then
+        if run_redacted "$lib/omdrop-discoverable" stop; then
             window_started=0
             if check_visible false; then
                 if [[ $window_ok -eq 1 ]]; then
