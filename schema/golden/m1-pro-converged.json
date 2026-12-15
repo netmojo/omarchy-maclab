@@ -5,7 +5,7 @@
     "version": "0.2.0"
   },
   "consent_version": 6,
-  "catalogue_version": 19,
+  "catalogue_version": 20,
   "machine": {
     "model": "Apple MacBook Pro (14-inch, M1 Pro, 2021)",
     "board": "j314s",
@@ -1444,7 +1444,11 @@
         "outcome": "not-tested",
         "feature": "awdl",
         "layer": "omarchy",
-        "expected": {}
+        "expected": {
+          "asahi": "upstream",
+          "aurora": "unknown",
+          "omarchy": "unsupported"
+        }
       }
     },
     {

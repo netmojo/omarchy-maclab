@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import unittest
 
-from omarchy_m_test import hardware
+from omarchy_m_test import catalogue, hardware
 from omarchy_m_test.host import CommandResult
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 class _FakeHost:
@@ -82,6 +85,46 @@ class AwdlCheckTests(unittest.TestCase):
         res = hardware.awdl(host)
         self.assertEqual(res["status"], "pass")
         self.assertTrue(any("brcmfmac awdl=1" in line for line in res["evidence"]))
+
+    def test_fails_when_probe_returns_non_object_json(self) -> None:
+        for payload in ("[]", '"ok"', "123", "null"):
+            with self.subTest(payload=payload):
+                host = _FakeHost(
+                    {"/sys/module/brcmfmac/parameters/awdl": "1\n"},
+                    {"/sys/module/brcmfmac": ["parameters"]},
+                    CommandResult(0, payload, ""),
+                )
+                res = hardware.awdl(host)
+                self.assertEqual(res["status"], "fail")
+                self.assertTrue(any("expected JSON object" in line for line in res["evidence"]))
+
+    def test_fails_when_probe_missing_field_is_absent_or_not_list(self) -> None:
+        cases = [
+            {"backend": "awdl", "hardware": True},
+            {"backend": "awdl", "hardware": True, "missing": None},
+            {"backend": "awdl", "hardware": True, "missing": False},
+            {"backend": "awdl", "hardware": True, "missing": {}},
+        ]
+        for body in cases:
+            with self.subTest(body=body):
+                host = _FakeHost(
+                    {"/sys/module/brcmfmac/parameters/awdl": "1\n"},
+                    {"/sys/module/brcmfmac": ["parameters"]},
+                    CommandResult(0, json.dumps(body), ""),
+                )
+                res = hardware.awdl(host)
+                self.assertEqual(res["status"], "fail")
+                self.assertTrue(any("expected list" in line for line in res["evidence"]))
+
+    def test_catalogue_classifies_awdl_failures_on_known_chips(self) -> None:
+        with open(os.path.join(REPO, "catalogue", "catalogue.json"), encoding="utf-8") as f:
+            cat = catalogue.parse(f.read())
+        m1_fail = cat.classify({"id": "network.awdl", "status": "fail"}, "t6000", "j314s")
+        m2_fail = cat.classify({"id": "network.awdl", "status": "fail"}, "t6021", "j416c")
+        m5_fail = cat.classify({"id": "network.awdl", "status": "fail"}, "t8142", "j704")
+        self.assertEqual(m1_fail["outcome"], "not-in-aurora")
+        self.assertEqual(m2_fail["outcome"], "not-in-aurora")
+        self.assertEqual(m5_fail["outcome"], "not-in-asahi")
 
 
 if __name__ == "__main__":

@@ -380,19 +380,23 @@ def awdl(host: Host) -> dict:
         data = json.loads(res.stdout)
     except json.JSONDecodeError as exc:
         return _result("network.awdl", "fail", [param_evidence, f"radio/probe --json returned invalid JSON: {exc.msg}"])
+    if not isinstance(data, dict):
+        return _result("network.awdl", "fail", [param_evidence, f"radio/probe --json returned {type(data).__name__}, expected JSON object"])
 
     backend = data.get("backend")
     hardware_ok = data.get("hardware")
     version = data.get("version") or "unknown"
     module = data.get("module") or "unknown"
-    missing = data.get("missing") or []
+    missing = data.get("missing")
     evidence = [param_evidence, f"probe: backend={backend} version={version} module={module} hardware={hardware_ok}"]
     errors: list[str] = []
     if backend != "awdl":
         errors.append(f"unexpected backend {backend!r}")
     if hardware_ok is not True:
         errors.append("probe reported hardware=false")
-    if missing:
+    if not isinstance(missing, list):
+        errors.append(f"probe missing field is {type(missing).__name__}, expected list")
+    elif missing:
         says = [m.get("say", str(m)) if isinstance(m, dict) else str(m) for m in missing]
         errors.append("missing: " + "; ".join(says))
     if errors:
