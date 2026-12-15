@@ -11990,45 +11990,41 @@
     },
     {
       "id": "awdl",
-      "name": "AWDL (AirDrop link layer)",
+      "name": "AWDL readiness (brcmfmac + Omdrop radio probe)",
       "layer": "omarchy",
       "asahi_feature": "wifi",
-      "note": "Broadcom brcmfmac AWDL support and Omdrop radio probe (omdrop-awdl / brcmfmac-awdl-dkms).",
+      "note": "Read-only check for Broadcom brcmfmac AWDL kernel support and Omdrop radio probe readiness (omdrop-awdl / brcmfmac-awdl-dkms). Does not prove end-to-end AirDrop RF transfer.",
       "chips": {
         "m1": {
           "aurora": {
-            "status": "supported",
-            "version": "7.1.12"
+            "status": "unknown"
           },
           "omarchy": {
-            "status": "supported"
+            "status": "absent"
           }
         },
         "m1-pro-max-ultra": {
           "aurora": {
-            "status": "supported",
-            "version": "7.1.12"
+            "status": "unknown"
           },
           "omarchy": {
-            "status": "supported"
+            "status": "absent"
           }
         },
         "m2": {
           "aurora": {
-            "status": "supported",
-            "version": "7.1.12"
+            "status": "unknown"
           },
           "omarchy": {
-            "status": "supported"
+            "status": "absent"
           }
         },
         "m2-pro-max-ultra": {
           "aurora": {
-            "status": "supported",
-            "version": "7.1.12"
+            "status": "unknown"
           },
           "omarchy": {
-            "status": "supported"
+            "status": "absent"
           }
         },
         "m3": {
@@ -12036,7 +12032,7 @@
             "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m3-pro": {
@@ -12044,7 +12040,7 @@
             "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m3-max": {
@@ -12052,7 +12048,7 @@
             "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m3-ultra": {
@@ -12060,7 +12056,7 @@
             "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m4": {
@@ -12068,7 +12064,7 @@
             "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m4-pro-max": {
@@ -12076,7 +12072,7 @@
             "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "a18-pro": {
@@ -12084,39 +12080,39 @@
             "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m5": {
           "aurora": {
-            "status": "unsupported"
+            "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m5-pro-max": {
           "aurora": {
-            "status": "unsupported"
+            "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m5-ultra": {
           "aurora": {
-            "status": "unsupported"
+            "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         },
         "m6": {
           "aurora": {
-            "status": "unsupported"
+            "status": "unknown"
           },
           "omarchy": {
-            "status": "unsupported"
+            "status": "absent"
           }
         }
       }

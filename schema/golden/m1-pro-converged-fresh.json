@@ -1449,13 +1449,13 @@
         "no Broadcom Wi-Fi hardware detected (AWDL via brcmfmac does not apply)"
       ],
       "classification": {
-        "outcome": "not-tested",
+        "outcome": "not-applicable",
         "feature": "awdl",
         "layer": "omarchy",
         "expected": {
           "asahi": "upstream",
-          "aurora": "supported",
-          "omarchy": "supported"
+          "aurora": "unknown",
+          "omarchy": "absent"
         }
       }
     },
